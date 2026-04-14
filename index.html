@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You, Tapasya 💙</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;600&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-deep: #0a1628;
+    --blue-dark: #0f2744;
+    --blue-mid: #1a4b8c;
+    --blue-bright: #3b82f6;
+    --blue-light: #93c5fd;
+    --blue-glow: #60a5fa;
+    --pink-accent: #f472b6;
+    --gold: #fbbf24;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--blue-deep);
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Quicksand', sans-serif;
+    color: #e0eaff;
+    cursor: default;
+  }
+
+  /* ── starfield ── */
+  .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .star {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--d, 3s) ease-in-out infinite alternate;
+    opacity: 0;
+  }
+  @keyframes twinkle { 0% { opacity: 0.1; transform: scale(0.5); } 100% { opacity: 1; transform: scale(1.2); } }
+
+  /* ── floating hearts ── */
+  .hearts-bg { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .float-heart {
+    position: absolute;
+    bottom: -60px;
+    font-size: var(--sz, 24px);
+    opacity: 0;
+    animation: floatUp var(--dur, 8s) ease-in infinite;
+    animation-delay: var(--del, 0s);
+  }
+  @keyframes floatUp {
+    0%   { opacity: 0; transform: translateY(0) rotate(0deg) scale(0.5); }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.3; }
+    100% { opacity: 0; transform: translateY(-110vh) rotate(var(--rot, 30deg)) scale(1); }
+  }
+
+  /* ── sections ── */
+  .container {
+    position: relative; z-index: 2;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* ── hero ── */
+  .hero {
+    text-align: center;
+    padding: 80px 0 60px;
+    animation: fadeInDown 1.2s ease-out;
+  }
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-heart {
+    font-size: 64px;
+    display: inline-block;
+    animation: heartbeat 1.2s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(244, 114, 182, 0.6));
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15%      { transform: scale(1.25); }
+    30%      { transform: scale(1); }
+    45%      { transform: scale(1.15); }
+  }
+  .hero h1 {
+    font-family: 'Sacramento', cursive;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    background: linear-gradient(135deg, var(--blue-light), var(--pink-accent), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 20px 0 10px;
+    line-height: 1.2;
+  }
+  .hero .subtitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: var(--blue-light);
+    opacity: 0.85;
+    animation: fadeIn 2s ease-out 0.5s both;
+  }
+
+  /* ── glowing divider ── */
+  .divider {
+    width: 200px; height: 2px;
+    margin: 50px auto;
+    background: linear-gradient(90deg, transparent, var(--blue-glow), var(--pink-accent), var(--blue-glow), transparent);
+    border-radius: 2px;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.6; transform: scaleX(0.8); }
+    50%      { opacity: 1; transform: scaleX(1); }
+  }
+
+  /* ── nickname carousel ── */
+  .nicknames-section {
+    text-align: center;
+    animation: fadeIn 1s ease-out 0.8s both;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .nicknames-section h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: var(--blue-light);
+    margin-bottom: 30px;
+  }
+  .nicknames {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+  .nick {
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    font-weight: 700;
+    cursor: default;
+    transition: all 0.3s ease;
+    animation: popIn 0.6s ease-out both;
+  }
+  .nick:nth-child(1)  { background: linear-gradient(135deg, #1e3a6e, #2563eb); animation-delay: 1s; }
+  .nick:nth-child(2)  { background: linear-gradient(135deg, #6d28d9, #8b5cf6); animation-delay: 1.15s; }
+  .nick:nth-child(3)  { background: linear-gradient(135deg, #be185d, #ec4899); animation-delay: 1.3s; }
+  .nick:nth-child(4)  { background: linear-gradient(135deg, #0e7490, #22d3ee); animation-delay: 1.45s; }
+  .nick:nth-child(5)  { background: linear-gradient(135deg, #4338ca, #818cf8); animation-delay: 1.6s; }
+  .nick:nth-child(6)  { background: linear-gradient(135deg, #b45309, #fbbf24); color: #1a1a2e; animation-delay: 1.75s; }
+  .nick:nth-child(7)  { background: linear-gradient(135deg, #065f46, #34d399); animation-delay: 1.9s; }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.3) rotate(-10deg); }
+    to   { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+  .nick:hover {
+    transform: scale(1.15) rotate(-3deg);
+    box-shadow: 0 0 25px rgba(147, 197, 253, 0.5);
+  }
+
+  /* ── love message ── */
+  .love-msg {
+    text-align: center;
+    padding: 40px 20px;
+    animation: fadeIn 1.2s ease-out 2s both;
+  }
+  .love-msg .phrase {
+    font-family: 'Sacramento', cursive;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    background: linear-gradient(90deg, var(--pink-accent), var(--gold), var(--blue-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 4s ease-in-out infinite;
+    background-size: 200% 200%;
+  }
+  @keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* ── typewriter love notes ── */
+  .love-notes {
+    padding: 30px 0;
+    animation: fadeIn 1s ease-out 2.5s both;
+  }
+  .love-notes h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    color: var(--pink-accent);
+    text-align: center;
+    margin-bottom: 25px;
+  }
+  .note {
+    background: rgba(30, 58, 110, 0.35);
+    border-left: 3px solid var(--blue-glow);
+    border-radius: 0 12px 12px 0;
+    padding: 18px 24px;
+    margin-bottom: 16px;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.6s ease;
+    backdrop-filter: blur(6px);
+  }
+  .note.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .note em {
+    color: var(--pink-accent);
+    font-style: normal;
+  }
+
+  /* ── sorry section ── */
+  .sorry-section {
+    text-align: center;
+    padding: 20px 0 40px;
+    animation: fadeIn 1s ease-out 2.8s both;
+  }
+  .sorry-card {
+    background: linear-gradient(135deg, rgba(30, 20, 50, 0.6), rgba(15, 39, 68, 0.5));
+    border: 1px solid rgba(244, 114, 182, 0.25);
+    border-radius: 24px;
+    padding: 40px 30px;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+  }
+  .sorry-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    background: radial-gradient(circle at 50% 0%, rgba(244,114,182,0.08), transparent 70%);
+    pointer-events: none;
+  }
+  .sorry-card h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: var(--pink-accent);
+    margin-bottom: 24px;
+  }
+  .sorry-card .sorry-emoji {
+    font-size: 48px;
+    display: inline-block;
+    animation: sorryWobble 2s ease-in-out infinite;
+    margin-bottom: 16px;
+  }
+  @keyframes sorryWobble {
+    0%, 100% { transform: rotate(0deg); }
+    25%      { transform: rotate(-10deg); }
+    75%      { transform: rotate(10deg); }
+  }
+  .sorry-text {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: #c9d8f0;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .sorry-text .highlight {
+    color: var(--pink-accent);
+    font-weight: 600;
+  }
+  .sorry-text .gaming {
+    color: var(--gold);
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.15em;
+  }
+  .sorry-promise {
+    margin-top: 24px;
+    padding: 16px 24px;
+    background: rgba(59, 130, 246, 0.12);
+    border-radius: 16px;
+    display: inline-block;
+  }
+  .sorry-promise p {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.35rem;
+    background: linear-gradient(90deg, var(--blue-light), var(--pink-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── interactive button ── */
+  .btn-section {
+    text-align: center;
+    padding: 40px 0;
+    animation: fadeIn 1s ease-out 3s both;
+  }
+  .love-btn {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    padding: 16px 48px;
+    border: none;
+    border-radius: 60px;
+    background: linear-gradient(135deg, var(--pink-accent), var(--blue-bright));
+    color: white;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 25px rgba(244, 114, 182, 0.4);
+  }
+  .love-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 35px rgba(244, 114, 182, 0.6);
+  }
+  .love-btn:active { transform: scale(0.96); }
+
+  /* ── photo section ── */
+  .photo-section {
+    text-align: center;
+    padding: 20px 0 10px;
+    animation: fadeIn 1.2s ease-out 0.3s both;
+  }
+  .photo-frame {
+    display: inline-block;
+    position: relative;
+    max-width: 340px;
+    width: 80%;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .photo-frame::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--blue-glow), var(--pink-accent), var(--gold), var(--blue-bright));
+    background-size: 300% 300%;
+    animation: borderGlow 4s ease-in-out infinite;
+    z-index: -1;
+    filter: blur(8px);
+    opacity: 0.7;
+  }
+  @keyframes borderGlow {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .photo-frame img {
+    width: 100%;
+    display: block;
+    border-radius: 16px;
+    transition: transform 0.5s ease;
+  }
+  .photo-frame:hover img {
+    transform: scale(1.03);
+  }
+  .photo-caption {
+    margin-top: 16px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    color: var(--blue-light);
+    opacity: 0.85;
+  }
+
+  /* ── burst ── */
+  .burst-container {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 100;
+  }
+  .burst-heart {
+    position: absolute;
+    font-size: 28px;
+    animation: burst 1.5s ease-out forwards;
+  }
+  @keyframes burst {
+    0%   { opacity: 1; transform: translate(0, 0) scale(0.5) rotate(0deg); }
+    100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(var(--r)); }
+  }
+
+  /* ── footer ── */
+  .footer {
+    text-align: center;
+    padding: 60px 20px 30px;
+    animation: fadeIn 1s ease-out 3.5s both;
+  }
+  .footer p {
+    font-family: 'Sacramento', cursive;
+    font-size: 1.4rem;
+    color: var(--blue-light);
+    opacity: 0.7;
+  }
+  .infinity {
+    font-size: 2.5rem;
+    display: inline-block;
+    animation: pulse 2s ease-in-out infinite;
+    color: var(--pink-accent);
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50%      { opacity: 1; transform: scale(1.2); }
+  }
+
+  /* ── sparkle on click ── */
+  .sparkle {
+    position: fixed;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99;
+    animation: sparkleAnim 0.8s ease-out forwards;
+  }
+  @keyframes sparkleAnim {
+    0%   { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0) translate(var(--sx), var(--sy)); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- Floating hearts -->
+<div class="hearts-bg" id="heartsBg"></div>
+
+<!-- Burst container -->
+<div class="burst-container" id="burstContainer"></div>
+
+<div class="container">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-heart">💙</div>
+    <h1>For You, Tapasya</h1>
+    <p class="subtitle">every name I call you is just another way of saying I love you</p>
+  </section>
+
+  <!-- Photo -->
+  <section class="photo-section">
+    <div class="photo-frame">
+      <img src="tapasya_photo.png" alt="Us 💙" />
+    </div>
+    <p class="photo-caption">us — my favourite picture 💙</p>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Nicknames -->
+  <section class="nicknames-section">
+    <h2>All The Names My Heart Gave You ✨</h2>
+    <div class="nicknames">
+      <span class="nick">Qyampu 💙</span>
+      <span class="nick">Tappi 💜</span>
+      <span class="nick">Tully 💗</span>
+      <span class="nick">Yappa 🩵</span>
+      <span class="nick">QUP 💎</span>
+      <span class="nick">Tappu OP 🌟</span>
+      <span class="nick">Tapasya 💕</span>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Special phrase -->
+  <section class="love-msg">
+    <p class="phrase">Yappa Tully I Labbuu Babu 💙</p>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Love notes -->
+  <section class="love-notes">
+    <h2>Things I Want You To Know 💌</h2>
+    <div class="note" data-delay="0">You're the first thought in my morning and the last whisper in my night. 🌙</div>
+    <div class="note" data-delay="200">Every nickname I made for you holds a little universe of memories. 🌌</div>
+    <div class="note" data-delay="400">When I call you <em>Qyampu</em>, <em>Tappi</em>, or <em>Tully</em> — it's my heart speaking a language only we understand. 💙</div>
+    <div class="note" data-delay="600">You make ordinary moments feel like magic. ✨</div>
+    <div class="note" data-delay="800">I labbuu — today, tomorrow, and every day the universe gives us. 💗</div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Sorry section -->
+  <section class="sorry-section">
+    <div class="sorry-card">
+      <div class="sorry-emoji">🥺</div>
+      <h2>A Little Sorry From My Heart 💙</h2>
+      <p class="sorry-text">
+        Tapasya, I know I mess up sometimes.<br><br>
+        I get <span class="highlight">caught up in work</span> and forget that you're waiting for me — that your texts sit there unanswered, that your calls go missed. And I'm sorry for that. You deserve every second of my attention.<br><br>
+        And then there are those times I pick up the controller instead of picking up your call... yeah, the <span class="gaming">gaming 🎮 — my biggest mistake.</span> No match, no rank, no victory royale is worth more than a single moment with you.<br><br>
+        I know saying sorry isn't enough. But I want you to know — <span class="highlight">every time I go quiet, it's never because I stopped caring.</span> You're always on my mind, even when I'm terrible at showing it.
+      </p>
+      <div class="sorry-promise">
+        <p>I promise to do better — because you deserve better 💙</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Button -->
+  <section class="btn-section">
+    <button class="love-btn" id="loveBtn">Tap for a surprise 💙</button>
+    <div id="tapCount" style="margin-top:15px; font-size:0.95rem; opacity:0.6; display:none;">
+      <span id="counter">0</span> love taps and counting...
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <section class="footer">
+    <div class="infinity">∞</div>
+    <p>Made with all my love, for my Tapasya</p>
+  </section>
+
+</div>
+
+<script>
+  // ── Create stars ──
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.setProperty('--d', (2 + Math.random() * 4) + 's');
+    s.style.animationDelay = Math.random() * 4 + 's';
+    s.style.width = s.style.height = (1 + Math.random() * 2.5) + 'px';
+    starsEl.appendChild(s);
+  }
+
+  // ── Create floating hearts ──
+  const heartsBg = document.getElementById('heartsBg');
+  const heartEmojis = ['💙','💗','🩵','💎','✨','💜','🤍'];
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement('div');
+    h.className = 'float-heart';
+    h.textContent = heartEmojis[i % heartEmojis.length];
+    h.style.left = Math.random() * 100 + '%';
+    h.style.setProperty('--sz', (18 + Math.random() * 28) + 'px');
+    h.style.setProperty('--dur', (7 + Math.random() * 10) + 's');
+    h.style.setProperty('--del', Math.random() * 12 + 's');
+    h.style.setProperty('--rot', (-40 + Math.random() * 80) + 'deg');
+    heartsBg.appendChild(h);
+  }
+
+  // ── Scroll reveal notes ──
+  const notes = document.querySelectorAll('.note');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), +e.target.dataset.delay || 0);
+      }
+    });
+  }, { threshold: 0.3 });
+  notes.forEach(n => observer.observe(n));
+
+  // ── Love button burst ──
+  let taps = 0;
+  const btn = document.getElementById('loveBtn');
+  const counter = document.getElementById('counter');
+  const tapCount = document.getElementById('tapCount');
+  const burstContainer = document.getElementById('burstContainer');
+  const msgs = [
+    'I labbuu Tapasya! 💙',
+    'Yappa Tully forever! 💗',
+    'Qyampu, you\'re my everything! 🩵',
+    'Tappi, you light up my world! ✨',
+    'QUP — Queen of my Universe & Planet! 💎',
+    'Tappu OP in my heart! 💜',
+    'I love you more each second! 💙',
+  ];
+
+  btn.addEventListener('click', (e) => {
+    taps++;
+    counter.textContent = taps;
+    tapCount.style.display = 'block';
+    btn.textContent = msgs[(taps - 1) % msgs.length];
+
+    // burst hearts
+    const rect = btn.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    for (let i = 0; i < 12; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'burst-heart';
+      heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      heart.style.left = cx + 'px';
+      heart.style.top = cy + 'px';
+      heart.style.setProperty('--tx', (-150 + Math.random() * 300) + 'px');
+      heart.style.setProperty('--ty', (-200 + Math.random() * -100) + 'px');
+      heart.style.setProperty('--r', (-180 + Math.random() * 360) + 'deg');
+      burstContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 1600);
+    }
+  });
+
+  // ── Sparkle on click anywhere ──
+  document.addEventListener('click', (e) => {
+    const colors = ['#93c5fd','#f472b6','#fbbf24','#60a5fa','#e0eaff'];
+    for (let i = 0; i < 6; i++) {
+      const sp = document.createElement('div');
+      sp.className = 'sparkle';
+      sp.style.left = e.clientX + 'px';
+      sp.style.top = e.clientY + 'px';
+      sp.style.background = colors[Math.floor(Math.random() * colors.length)];
+      sp.style.setProperty('--sx', (-30 + Math.random() * 60) + 'px');
+      sp.style.setProperty('--sy', (-30 + Math.random() * 60) + 'px');
+      document.body.appendChild(sp);
+      setTimeout(() => sp.remove(), 800);
+    }
+  });
+</script>
+</body>
+</html>
